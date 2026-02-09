@@ -13,7 +13,10 @@ def normalize_phone(phone_number):
 
     return "+38" + sanitized_numbers     # якщо номер без коду країни
 
-raw_numbers = [
+
+if __name__ == "__main__":
+
+    raw_numbers = [
     "067\\t123 4567",
     "(095) 234-5678\\n",
     "+380 44 123 4567",
@@ -24,7 +27,6 @@ raw_numbers = [
     "38050-111-22-22",
     "38050 111 22 11   ",
 ]
-
-if __name__ == "__main__":
+    
     sanitized_numbers = [normalize_phone(num) for num in raw_numbers]  # нормалізація всіх номерів зі списку
     print("Нормалізовані номери телефонів для SMS-розсилки:", sanitized_numbers)
