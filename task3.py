@@ -1,16 +1,17 @@
 import re
 
+
 def normalize_phone(phone_number):
 
-    sanitized_numbers = re.sub(r"\D", "", phone_number)
+    sanitized_numbers = re.sub(r"\D", "", phone_number)  # видаляємо всі символи, крім цифр
 
-    if sanitized_numbers.startswith("+"):
+    if sanitized_numbers.startswith("+"): 
         return sanitized_numbers
 
-    if sanitized_numbers.startswith("380"):
+    if sanitized_numbers.startswith("380"):   # якщо номер починається з коду України без '+'
         return "+" + sanitized_numbers
 
-    return "+38" + sanitized_numbers
+    return "+38" + sanitized_numbers     # якщо номер без коду країни
 
 raw_numbers = [
     "067\\t123 4567",
@@ -24,5 +25,6 @@ raw_numbers = [
     "38050 111 22 11   ",
 ]
 
-sanitized_numbers = [normalize_phone(num) for num in raw_numbers]
-print("Нормалізовані номери телефонів для SMS-розсилки:", sanitized_numbers)
+if __name__ == "__main__":
+    sanitized_numbers = [normalize_phone(num) for num in raw_numbers]  # нормалізація всіх номерів зі списку
+    print("Нормалізовані номери телефонів для SMS-розсилки:", sanitized_numbers)
